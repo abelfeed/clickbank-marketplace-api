@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/abelfeed-clickbank.svg)](https://pypi.org/project/abelfeed-clickbank/)
 [![Python](https://img.shields.io/pypi/pyversions/abelfeed-clickbank.svg)](https://pypi.org/project/abelfeed-clickbank/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Glama MCP Score](https://glama.ai/mcp/servers/abelfeed/clickbank-marketplace-api/badges/score.svg)](https://glama.ai/mcp/servers/abelfeed/clickbank-marketplace-api)
 
 Open-source Python client, CLI (`clickbank-fetch`), and Model Context Protocol (MCP) manifest for querying ClickBank Marketplace offers (Gravity, BI Gravity, Net/Initial/Future EPC, Avg $/Sale, Rebill, Conversion Rate, and Return Rate).
 
