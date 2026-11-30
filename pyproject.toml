@@ -4,13 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "abelfeed-clickbank"
-version = "0.1.1"
-description = "Lightweight Python client & CLI for ClickBank Marketplace offers (Gravity, Net EPC, Avg $/Sale, Rebill, Return Rate, Categories) via Apify."
+version = "0.1.2"
+description = "Python SDK, CLI, and MCP client for ClickBank Marketplace offers and affiliate metrics."
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Abelfeed" }]
 requires-python = ">=3.10"
 dependencies = ["apify-client>=1.8.0"]
 keywords = ["clickbank", "affiliate-marketing", "marketplace", "gravity", "epc", "offers", "apify", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 
 [project.scripts]
 clickbank-fetch = "abelfeed_clickbank.cli:main"
@@ -18,3 +27,7 @@ clickbank-fetch = "abelfeed_clickbank.cli:main"
 [project.urls]
 Homepage = "https://apify.com/abelfeed/clickbank-marketplace-fast-api"
 Repository = "https://github.com/abelfeed/clickbank-marketplace-api"
+Issues = "https://github.com/abelfeed/clickbank-marketplace-api/issues"
+
+[tool.setuptools.packages.find]
+include = ["abelfeed_clickbank*"]

@@ -1,22 +1,30 @@
-# ClickBank Marketplace Fast API - Python Client, CLI & MCP
+# ClickBank Marketplace API (Python SDK, CLI & MCP)
 
-Lightweight Python client & CLI to extract live **ClickBank Marketplace affiliate offers** (Gravity, BI Gravity, Net/Initial/Future EPC, Avg $/Sale, Total Rebill, Conversion Rate, Expected Return Rate, Languages & Flags) with zero headless browsers.
+[![CI](https://github.com/abelfeed/clickbank-marketplace-api/actions/workflows/ci.yml/badge.svg)](https://github.com/abelfeed/clickbank-marketplace-api/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/abelfeed-clickbank.svg)](https://pypi.org/project/abelfeed-clickbank/)
+[![Python](https://img.shields.io/pypi/pyversions/abelfeed-clickbank.svg)](https://pypi.org/project/abelfeed-clickbank/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Backed by the hosted [`abelfeed/clickbank-marketplace-fast-api`](https://apify.com/abelfeed/clickbank-marketplace-fast-api) Apify Actor (**$1.20-$1.90 / 1,000 offers all-inclusive**, ~1-2s for 50 offers, $5/mo free Apify credits to test).
+Open-source Python client, CLI (`clickbank-fetch`), and Model Context Protocol (MCP) manifest for querying ClickBank Marketplace offers (Gravity, BI Gravity, Net/Initial/Future EPC, Avg $/Sale, Rebill, Conversion Rate, and Return Rate).
 
-## Quickstart (Python & CLI)
+## Supported Sort Fields
+
+`rank` · `gravity` · `bi_gravity` · `popularity` · `average_epc` · `initial_epc` · `future_epc` · `net_epc` · `conversion_rate`
+
+## Installation
 
 ```bash
 pip install abelfeed-clickbank
-export APIFY_TOKEN="your_apify_token"   # Free account: https://apify.com/abelfeed/clickbank-marketplace-fast-api
-clickbank-fetch --sort-field gravity --sort-descending --max-results 50
+export APIFY_TOKEN="your_apify_token"
 ```
+
+## Python Usage
 
 ```python
 from abelfeed_clickbank import ClickBankClient
 
-cb = ClickBankClient()
-offers = cb.fetch(
+client = ClickBankClient()
+offers = client.fetch(
     sort_field="net_epc",
     sort_descending=True,
     rebill_only=True,
@@ -26,20 +34,40 @@ offers = cb.fetch(
 print(offers[0]["vendorId"], offers[0]["gravity"], offers[0]["netEPC"])
 ```
 
-## Supported sort orders
+## CLI Usage
 
-`rank` · `gravity` · `bi_gravity` · `popularity` · `average_epc` · `initial_epc` · `future_epc` · `net_epc` · `conversion_rate`
+```bash
+clickbank-fetch --sort-field gravity --sort-descending --max-results 50
+```
 
-## Use directly in Claude Desktop, Claude Code, Cursor or VS Code (MCP)
+## MCP Server (Claude Desktop / Cursor / VS Code)
 
-Connect Apify's official hosted MCP server with this Actor preloaded:
+Registered on the Official MCP Registry as `io.github.abelfeed/clickbank-marketplace` (see [server.json](server.json)):
 
 ```json
 {
   "mcpServers": {
     "abelfeed-clickbank": {
-      "url": "https://mcp.apify.com/?tools=abelfeed/clickbank-marketplace-fast-api"
+      "url": "https://mcp.apify.com/?tools=abelfeed/clickbank-marketplace-fast-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
     }
   }
 }
 ```
+
+## Development & Testing
+
+```bash
+pip install -e . pytest
+pytest -v
+```
+
+## Hosted Backend & Security
+
+This package is a thin MIT-licensed wrapper around the hosted Apify Actor [`abelfeed/clickbank-marketplace-fast-api`](https://apify.com/abelfeed/clickbank-marketplace-fast-api). See [SECURITY.md](SECURITY.md) for vulnerability disclosure and OIDC Trusted Publishing details.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
